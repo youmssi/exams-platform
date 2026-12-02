@@ -247,9 +247,7 @@
         },
         {
           "title": "Contact",
-          "body": [
-            "contact@mrvin100.de"
-          ]
+          "body": ["contact@mrvin100.de"]
         }
       ]
     },
@@ -1071,12 +1069,7 @@
       "eyebrow": "Exam seat booking",
       "line1": "Your exam seat,",
       "line2": "booked",
-      "words": [
-        "on time",
-        "at a fair price",
-        "live",
-        "stress-free"
-      ],
+      "words": ["on time", "at a fair price", "live", "stress-free"],
       "description": "Publish your request once. An assistant takes it as soon as registrations open, at a standard price shown upfront.",
       "primary": "Publish my request",
       "secondary": "See how it works",

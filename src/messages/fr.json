@@ -247,9 +247,7 @@
         },
         {
           "title": "Contact",
-          "body": [
-            "contact@mrvin100.de"
-          ]
+          "body": ["contact@mrvin100.de"]
         }
       ]
     },
@@ -1071,12 +1069,7 @@
       "eyebrow": "Réservation de places d'examen",
       "line1": "Ta place d'examen,",
       "line2": "réservée",
-      "words": [
-        "à temps",
-        "au juste prix",
-        "en direct",
-        "sans stress"
-      ],
+      "words": ["à temps", "au juste prix", "en direct", "sans stress"],
       "description": "Publie ta demande une fois. Un assistant la prend dès l'ouverture des inscriptions, à un prix standard affiché d'avance.",
       "primary": "Publier ma demande",
       "secondary": "Voir comment ça marche",
