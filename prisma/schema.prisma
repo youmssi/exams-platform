@@ -33,6 +33,8 @@ model User {
   locale           String                @default("fr")
   /// Follow-up emails (booking declared, problem to fix, deposit declared). Critical ones are always sent.
   emailUpdates     Boolean               @default(true)
+  /// Guided tours already shown (EXM-027), so each appears once per account.
+  toursSeen        String[]              @default([])
   sessions         Session[]
   accounts         Account[]
   twofactors       TwoFactor[]

@@ -130,7 +130,7 @@ export function SessionsBoard() {
           </EmptyContent>
         </Empty>
       ) : (
-        <ItemGroup>
+        <ItemGroup data-tour="sessions">
           {sessions.map((session) => (
             <SessionItem
               key={session.id}

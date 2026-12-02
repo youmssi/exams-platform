@@ -9,6 +9,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { RoleSwitch, requireOnboardedUser } from "@/modules/identity";
 import { NotificationCenter, rememberLocale } from "@/modules/notifications";
+import { GuidedTour } from "@/modules/onboarding";
 import { channelsFor } from "@/modules/realtime";
 import { RealtimeProvider } from "@/modules/realtime/client";
 import { HydrateClient, prefetch, trpc } from "@/trpc/server";
@@ -26,6 +27,7 @@ async function Shell({
   ]);
   if (user.locale !== locale) await rememberLocale(user.id, locale);
   prefetch(trpc.notifications.list.queryOptions());
+  prefetch(trpc.onboarding.seen.queryOptions());
   return (
     <HydrateClient>
       <RealtimeProvider channels={channelsFor(user.id)}>
@@ -41,7 +43,7 @@ async function Shell({
           />
           <SidebarInset>
             <header className="flex h-14 shrink-0 items-center gap-2 px-4">
-              <SidebarTrigger className="-ml-1" />
+              <SidebarTrigger className="-ml-1" data-tour="menu" />
               <Separator
                 orientation="vertical"
                 className="mr-2 data-vertical:h-4 data-vertical:self-auto"
@@ -51,6 +53,7 @@ async function Shell({
                 <RoleSwitch activeRole={user.activeRole} />
               </div>
             </header>
+            <GuidedTour role={user.activeRole} />
             <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 p-4 pt-0">
               {children}
             </div>

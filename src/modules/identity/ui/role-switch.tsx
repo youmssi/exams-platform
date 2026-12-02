@@ -38,6 +38,7 @@ export function RoleSwitch({ activeRole }: { activeRole: Role }) {
 
   return (
     <ToggleGroup
+      data-tour="role-switch"
       aria-label={t("label")}
       variant="outline"
       size="sm"

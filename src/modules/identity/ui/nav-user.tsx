@@ -4,6 +4,7 @@ import {
   ChevronsUpDownIcon,
   CircleHelpIcon,
   LogOutIcon,
+  MapIcon,
   ShieldIcon,
   UserIcon,
 } from "lucide-react";
@@ -81,7 +82,11 @@ export function NavUser({
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <SidebarMenuButton size="lg" className="aria-expanded:bg-muted" />
+              <SidebarMenuButton
+                data-tour="account"
+                size="lg"
+                className="aria-expanded:bg-muted"
+              />
             }
           >
             <UserSummary user={user} subtitle={role} />
@@ -105,6 +110,16 @@ export function NavUser({
               <DropdownMenuItem render={<Link href={routes.account} />}>
                 <UserIcon />
                 {t("nav.account")}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                render={
+                  <Link
+                    href={`${user.activeRole === "assistant" ? routes.queue : routes.sessions}?tour=true`}
+                  />
+                }
+              >
+                <MapIcon />
+                {t("nav.tour")}
               </DropdownMenuItem>
               <DropdownMenuItem
                 render={<Link href={`${routes.landing}#faq`} />}

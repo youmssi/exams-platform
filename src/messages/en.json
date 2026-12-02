@@ -140,7 +140,8 @@
       "users": "Users",
       "reports": "Reports",
       "audit": "Audit log",
-      "help": "Help"
+      "help": "Help",
+      "tour": "Guided tour"
     },
     "signOut": "Sign out",
     "roleLabel": {
@@ -246,7 +247,9 @@
         },
         {
           "title": "Contact",
-          "body": ["contact@mrvin100.de"]
+          "body": [
+            "contact@mrvin100.de"
+          ]
         }
       ]
     },
@@ -1068,7 +1071,12 @@
       "eyebrow": "Exam seat booking",
       "line1": "Your exam seat,",
       "line2": "booked",
-      "words": ["on time", "at a fair price", "live", "stress-free"],
+      "words": [
+        "on time",
+        "at a fair price",
+        "live",
+        "stress-free"
+      ],
       "description": "Publish your request once. An assistant takes it as soon as registrations open, at a standard price shown upfront.",
       "primary": "Publish my request",
       "secondary": "See how it works",
@@ -1662,6 +1670,56 @@
       "code": "Code: {code}",
       "retry": "Try again",
       "home": "Back home"
+    }
+  },
+  "onboarding": {
+    "progress": "{current} of {total}",
+    "next": "Next",
+    "previous": "Back",
+    "done": "Let's go",
+    "candidate": {
+      "sessions": {
+        "title": "Pick a session",
+        "body": "Tap \"Publish\" on the session you want: the request goes out on its own when registrations open."
+      },
+      "beneficiaries": {
+        "title": "Your friends",
+        "body": "Add your friends. Each one confirms their consent by email before anything is published."
+      },
+      "requests": {
+        "title": "Follow your requests",
+        "body": "Live progress, the centre's email to confirm, then payment by Mobile Money."
+      },
+      "notifications": {
+        "title": "Never miss a step",
+        "body": "Every important step shows up here, and by email when there is a deadline."
+      },
+      "roleSwitch": {
+        "title": "You book too?",
+        "body": "Switch to Assistant here. Replay this tour: account menu, \"Guided tour\"."
+      }
+    },
+    "assistant": {
+      "queue": {
+        "title": "The request queue",
+        "body": "Bonus first, then the oldest. One client at a time: tap \"Take\"."
+      },
+      "account": {
+        "title": "Before your first request",
+        "body": "In \"My account\": phone, Mobile Money and an ID document, validated by the team."
+      },
+      "notifications": {
+        "title": "Never miss a step",
+        "body": "Confirmed bookings, payments received and disputes show up here."
+      },
+      "blacklist": {
+        "title": "Blacklist",
+        "body": "Accounts late with a payment. Their requests cannot be taken."
+      },
+      "roleSwitch": {
+        "title": "A candidate too?",
+        "body": "Switch to Candidate here. Replay this tour: account menu, \"Guided tour\"."
+      }
     }
   }
 }

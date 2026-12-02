@@ -140,7 +140,8 @@
       "users": "Utilisateurs",
       "reports": "Signalements",
       "audit": "Journal",
-      "help": "Aide"
+      "help": "Aide",
+      "tour": "Visite guidée"
     },
     "signOut": "Se déconnecter",
     "roleLabel": {
@@ -246,7 +247,9 @@
         },
         {
           "title": "Contact",
-          "body": ["contact@mrvin100.de"]
+          "body": [
+            "contact@mrvin100.de"
+          ]
         }
       ]
     },
@@ -1068,7 +1071,12 @@
       "eyebrow": "Réservation de places d'examen",
       "line1": "Ta place d'examen,",
       "line2": "réservée",
-      "words": ["à temps", "au juste prix", "en direct", "sans stress"],
+      "words": [
+        "à temps",
+        "au juste prix",
+        "en direct",
+        "sans stress"
+      ],
       "description": "Publie ta demande une fois. Un assistant la prend dès l'ouverture des inscriptions, à un prix standard affiché d'avance.",
       "primary": "Publier ma demande",
       "secondary": "Voir comment ça marche",
@@ -1662,6 +1670,56 @@
       "code": "Code : {code}",
       "retry": "Réessayer",
       "home": "Retour à l'accueil"
+    }
+  },
+  "onboarding": {
+    "progress": "{current} sur {total}",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "done": "C'est parti",
+    "candidate": {
+      "sessions": {
+        "title": "Choisissez une session",
+        "body": "Touchez « Publier » sur la session voulue : la demande part toute seule à l'ouverture des inscriptions."
+      },
+      "beneficiaries": {
+        "title": "Vos camarades",
+        "body": "Ajoutez vos camarades. Chacun confirme son accord par email avant toute publication."
+      },
+      "requests": {
+        "title": "Suivez vos demandes",
+        "body": "Avancement en direct, confirmation du mail du centre, puis règlement par Mobile Money."
+      },
+      "notifications": {
+        "title": "Rien ne vous échappe",
+        "body": "Chaque étape importante arrive ici, et par email quand il y a un délai."
+      },
+      "roleSwitch": {
+        "title": "Vous réservez aussi ?",
+        "body": "Passez en mode Assistant ici. Revoir cette visite : menu du compte, « Visite guidée »."
+      }
+    },
+    "assistant": {
+      "queue": {
+        "title": "La file des demandes",
+        "body": "Bonus d'abord, puis les plus anciennes. Un client à la fois : touchez « Prendre »."
+      },
+      "account": {
+        "title": "Avant la première demande",
+        "body": "Dans « Mon compte » : téléphone, Mobile Money et pièce d'identité, validée par l'équipe."
+      },
+      "notifications": {
+        "title": "Rien ne vous échappe",
+        "body": "Réservations confirmées, paiements reçus et litiges arrivent ici."
+      },
+      "blacklist": {
+        "title": "Liste noire",
+        "body": "Les comptes en retard de paiement. Leurs demandes ne peuvent pas être prises."
+      },
+      "roleSwitch": {
+        "title": "Candidat vous aussi ?",
+        "body": "Passez en mode Candidat ici. Revoir cette visite : menu du compte, « Visite guidée »."
+      }
     }
   }
 }
