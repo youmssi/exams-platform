@@ -46,6 +46,8 @@ src/
 | `identity` | Session, rôles, profil, consentements | — |
 | `realtime` | Canaux Ably, présence, jetons | identity |
 | `notifications` | Notifications dans l'application et emails produit | realtime |
+| `feedback` | Avis après les parcours clés | realtime |
+| `onboarding` | Visite guidée par rôle | — |
 | `trust` | Avertissements, suspension, signalements | notifications |
 | `catalog` | Pays, centres, niveaux, sessions, réglages économiques, demandes d'ajout | identity |
 | `beneficiaries` | Bénéficiaires, identifiants chiffrés | identity |

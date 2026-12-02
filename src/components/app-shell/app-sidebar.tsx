@@ -13,6 +13,7 @@ import {
   RadioTowerIcon,
   ScaleIcon,
   ScrollTextIcon,
+  SmileIcon,
   UsersIcon,
   UsersRoundIcon,
   WalletIcon,
@@ -57,6 +58,7 @@ const ADMIN_NAV = [
   { href: routes.adminSessions, key: "adminSessions", Icon: CalendarCheckIcon },
   { href: routes.adminCatalog, key: "catalog", Icon: LibraryIcon },
   { href: routes.adminReports, key: "reports", Icon: InboxIcon },
+  { href: routes.adminFeedback, key: "feedback", Icon: SmileIcon },
   { href: routes.adminAudit, key: "audit", Icon: ScrollTextIcon },
 ] as const;
 

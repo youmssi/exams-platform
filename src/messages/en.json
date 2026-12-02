@@ -141,7 +141,8 @@
       "reports": "Reports",
       "audit": "Audit log",
       "help": "Help",
-      "tour": "Guided tour"
+      "tour": "Guided tour",
+      "feedback": "Feedback"
     },
     "signOut": "Sign out",
     "roleLabel": {
@@ -1713,6 +1714,46 @@
         "title": "A candidate too?",
         "body": "Switch to Candidate here. Replay this tour: account menu, \"Guided tour\"."
       }
+    }
+  },
+  "feedback": {
+    "scoreLabel": "Your satisfaction",
+    "scores": {
+      "1": "Very unhappy",
+      "2": "Unhappy",
+      "3": "Okay",
+      "4": "Happy",
+      "5": "Very happy"
+    },
+    "comment": "Tell us more (optional)",
+    "send": "Send",
+    "later": "Not now",
+    "thanks": "Thanks for your feedback!",
+    "admin": {
+      "title": "Feedback",
+      "subtitle": "Satisfaction after each key flow.",
+      "count": "{count, plural, =0 {No answer} one {# answer} other {# answers}}",
+      "comments": "Latest comments",
+      "empty": {
+        "title": "No comment yet",
+        "description": "Users' comments will show up here."
+      },
+      "flows": {
+        "PUBLISHED": "Publishing (candidate)",
+        "BOOKING_CONFIRMED": "Booking confirmed (candidate)",
+        "PAYMENT_CLOSED": "Payment settled (candidate)",
+        "RESERVATION_DECLARED": "Booking declared (assistant)",
+        "PAYMENT_RECEIVED": "Payment received (assistant)",
+        "DISPUTE_DECIDED": "Dispute decided (both)"
+      }
+    },
+    "flows": {
+      "PUBLISHED": "How did publishing go?",
+      "BOOKING_CONFIRMED": "How did your booking go?",
+      "PAYMENT_CLOSED": "How did the payment go?",
+      "RESERVATION_DECLARED": "How did this booking go?",
+      "PAYMENT_RECEIVED": "How did getting paid go?",
+      "DISPUTE_DECIDED": "How was the dispute handled?"
     }
   }
 }
