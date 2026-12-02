@@ -20,6 +20,7 @@ export const routes = {
   adminUsers: "/admin/users",
   adminReports: "/admin/reports",
   adminAudit: "/admin/audit",
+  adminFeedback: "/admin/feedback",
   adminCatalog: "/admin/catalog",
   adminPayments: "/admin/payments",
   adminDisputes: "/admin/disputes",

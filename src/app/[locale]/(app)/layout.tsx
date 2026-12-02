@@ -7,6 +7,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
+import { FeedbackPrompter } from "@/modules/feedback";
 import { RoleSwitch, requireOnboardedUser } from "@/modules/identity";
 import { NotificationCenter, rememberLocale } from "@/modules/notifications";
 import { GuidedTour } from "@/modules/onboarding";
@@ -54,6 +55,7 @@ async function Shell({
               </div>
             </header>
             <GuidedTour role={user.activeRole} />
+            <FeedbackPrompter />
             <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 p-4 pt-0">
               {children}
             </div>

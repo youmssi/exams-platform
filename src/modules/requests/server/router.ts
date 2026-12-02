@@ -1,5 +1,6 @@
 import { after } from "next/server";
 import { z } from "zod";
+import { requestFeedback } from "@/modules/feedback";
 import { publishQueueChange } from "@/modules/realtime";
 import {
   assistantProcedure,
@@ -30,9 +31,13 @@ export const requestsRouter = createTRPCRouter({
   ),
   publish: protectedProcedure
     .input(publishInput)
-    .mutation(async ({ ctx, input }) =>
-      notifyQueue(await publishRequests(ctx.session.user.id, input)),
-    ),
+    .mutation(async ({ ctx, input }) => {
+      const result = notifyQueue(
+        await publishRequests(ctx.session.user.id, input),
+      );
+      after(() => requestFeedback([ctx.session.user.id], "PUBLISHED"));
+      return result;
+    }),
   cancel: protectedProcedure
     .input(z.object({ id: z.string().min(1) }))
     .mutation(async ({ ctx, input }) =>

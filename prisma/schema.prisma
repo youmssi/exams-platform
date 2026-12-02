@@ -48,6 +48,7 @@ model User {
   strikes          Strike[]
   reports          Report[]
   notifications    Notification[]
+  feedback         Feedback[]
 
   @@unique([email])
   @@map("user")
@@ -611,4 +612,32 @@ model Notification {
 
   @@index([userId, readAt])
   @@map("notification")
+}
+
+/// The moments after which users are asked how it went (EXM-028).
+enum FeedbackFlow {
+  PUBLISHED
+  BOOKING_CONFIRMED
+  PAYMENT_CLOSED
+  RESERVATION_DECLARED
+  PAYMENT_RECEIVED
+  DISPUTE_DECIDED
+}
+
+/// A request for feedback after a key flow, then the answer: a 1–5 score and an optional comment.
+/// At most one per person and flow every 30 days.
+model Feedback {
+  id          String       @id @default(cuid())
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  flow        FeedbackFlow
+  score       Int?
+  comment     String?
+  answeredAt  DateTime?
+  dismissedAt DateTime?
+  createdAt   DateTime     @default(now())
+
+  @@index([userId, flow, createdAt])
+  @@index([flow, answeredAt])
+  @@map("feedback")
 }

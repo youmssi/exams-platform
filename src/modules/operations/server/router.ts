@@ -1,6 +1,7 @@
 import { TRPCError } from "@trpc/server";
 import { after } from "next/server";
 import { z } from "zod";
+import { type FeedbackFlow, requestFeedback } from "@/modules/feedback";
 import { type NotificationInput, notify } from "@/modules/notifications";
 import { publishQueueChange, publishUserChange } from "@/modules/realtime";
 import {
@@ -45,12 +46,18 @@ const byId = z.object({ id: z.string().min(1) });
  * After the response: the queue changed, both people involved see it at once, and the other
  * person gets a notification (in the app, and by email when its type calls for one).
  */
-const refresh = (userIds: string[], notifications: NotificationInput[] = []) =>
+const refresh = (
+  userIds: string[],
+  notifications: NotificationInput[] = [],
+  /** Asks the people concerned how it went (EXM-028). */
+  feedback: { userIds: string[]; flow: FeedbackFlow }[] = [],
+) =>
   after(() =>
     Promise.all([
       publishQueueChange(),
       ...userIds.map(publishUserChange),
       notify(notifications),
+      ...feedback.map(({ userIds, flow }) => requestFeedback(userIds, flow)),
     ]),
   );
 
@@ -59,7 +66,7 @@ const paymentAnswered = (
   payment: Awaited<ReturnType<typeof answerPayment>>,
   received: boolean,
 ) => {
-  const { ownerId, assistantId, reference, closed } = payment;
+  const { ownerId, assistantId, reference, closed, recipient } = payment;
   const values = { reference };
   refresh(
     [ownerId, assistantId],
@@ -81,6 +88,14 @@ const paymentAnswered = (
             },
           ]
         : [],
+    [
+      ...(received && closed
+        ? [{ userIds: [ownerId], flow: "PAYMENT_CLOSED" as const }]
+        : []),
+      ...(received && recipient === "ASSISTANT"
+        ? [{ userIds: [assistantId], flow: "PAYMENT_RECEIVED" as const }]
+        : []),
+    ],
   );
 };
 
@@ -112,6 +127,7 @@ export const operationsRouter = createTRPCRouter({
     refresh(
       [ctx.session.user.id],
       [{ userId: ownerId, type: "BOOKING_DECLARED", to: "requests" }],
+      [{ userIds: [ctx.session.user.id], flow: "RESERVATION_DECLARED" }],
     );
   }),
   report: assistantProcedure
@@ -162,6 +178,9 @@ export const operationsRouter = createTRPCRouter({
             to: "queue",
           },
         ],
+        input.answer === "confirm"
+          ? [{ userIds: [ctx.session.user.id], flow: "BOOKING_CONFIRMED" }]
+          : [],
       );
     }),
   /** The candidate sent one deposit. */
@@ -250,6 +269,7 @@ export const operationsRouter = createTRPCRouter({
           { userId: assistantId, type: "DISPUTE_DECIDED", to: "queue", values },
           strike,
         ],
+        [{ userIds: [ownerId, assistantId], flow: "DISPUTE_DECIDED" }],
       );
     }),
 });
