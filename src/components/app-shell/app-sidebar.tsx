@@ -124,6 +124,7 @@ function NavMenu({
       {entries.map(({ href, key, Icon }) => (
         <SidebarMenuItem key={key}>
           <SidebarMenuButton
+            data-tour={`nav-${key}`}
             isActive={pathname === href}
             tooltip={label(key)}
             render={<Link href={href} />}

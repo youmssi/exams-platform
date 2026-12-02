@@ -83,6 +83,7 @@ function Bell({ live }: { live: boolean }) {
       <PopoverTrigger
         render={
           <Button
+            data-tour="notifications"
             variant="ghost"
             size="icon-sm"
             className="relative"

@@ -4,6 +4,7 @@ import { beneficiariesRouter } from "@/modules/beneficiaries";
 import { catalogRouter } from "@/modules/catalog";
 import { identityRouter } from "@/modules/identity";
 import { notificationsRouter } from "@/modules/notifications";
+import { onboardingRouter } from "@/modules/onboarding";
 import { operationsRouter } from "@/modules/operations";
 import { requestsRouter } from "@/modules/requests";
 import { systemRouter } from "@/modules/system";
@@ -21,6 +22,7 @@ export const appRouter = createTRPCRouter({
   catalog: catalogRouter,
   identity: identityRouter,
   notifications: notificationsRouter,
+  onboarding: onboardingRouter,
   operations: operationsRouter,
   requests: requestsRouter,
   system: systemRouter,
